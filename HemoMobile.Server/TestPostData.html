@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="Scripts/jquery-1.10.2.min.js"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title></title>
+    <script type="text/javascript">
+        function AddUser() {
+            var url_root = "http://192.168.191.1:8080/api/";
+            var url_cur = "MedUser";
+            var url_full = url_root + url_cur;
+            $.ajax({
+                url: url_full,
+                type: "POST",
+                dataType: "json",
+                data: { "UserId": "1", "LoginName": "jsontest", "LoginPwd": "jsontest", "UserName": "jsontest", "IsValid": "1", "CreatedDate": "2014-06-19", "DeptId": "samplestring7", "Memo": "samplestring8" },
+               // headers: { "UserId": "1", "LoginName": "jsontest", "LoginPwd": "jsontest", "UserName": "jsontest", "IsValid": "sample string 5", "CreatedDate": "2014-06-19", "DeptId": "sample string 7", "Memo": "sample string 8" },
+                success: function (response) {
+                    alert('添加成功！');
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <input type=button value="添加用户"
+           onclick="AddUser();" />
+</body>
+</html>

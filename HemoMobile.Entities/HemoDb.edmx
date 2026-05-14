@@ -1,0 +1,1142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Model.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="10.2" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="MED_COMMON_ITEMLIST">
+          <Key>
+            <PropertyRef Name="ITEM_ID" />
+          </Key>
+          <Property Name="ITEM_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="ITEM_VALUE" Type="varchar2" MaxLength="50" />
+          <Property Name="ITEM_NAME" Type="varchar2" MaxLength="4000" />
+          <Property Name="ITEM_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="STATUS" Type="char" MaxLength="1" />
+          <Property Name="ORDER_NUMBER" Type="number" Precision="10" Scale="0" />
+        </EntityType>
+        <EntityType Name="MED_CURE_DRUG">
+          <Key>
+            <PropertyRef Name="CURE_DRUG_ID" />
+          </Key>
+          <Property Name="CURE_DRUG_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="CURE_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="RECIPE_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="DRUG_CODE" Type="char" MaxLength="10" />
+          <Property Name="DRUG_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="DRUG_TIMES" Type="varchar2" MaxLength="50" />
+          <Property Name="ADMINISTRATION" Type="varchar2" MaxLength="50" />
+          <Property Name="DOSAGE" Type="varchar2" MaxLength="50" />
+          <Property Name="DOSAGE_UNITS" Type="varchar2" MaxLength="50" />
+          <Property Name="REMARK" Type="varchar2" MaxLength="500" />
+          <Property Name="STATUS" Type="char" MaxLength="1" />
+          <Property Name="EXECUTE_STATUS" Type="char" MaxLength="1" />
+          <Property Name="DOCTOR_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="CREATE_DATE" Type="date" />
+          <Property Name="DRUG_MODE" Type="varchar2" MaxLength="50" />
+          <Property Name="DRUG_TIMETYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="DRUG_DAYS" Type="varchar2" MaxLength="50" />
+          <Property Name="EXEC_DATE" Type="date" />
+          <Property Name="DRUG_NURSE_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="PATIENT_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="COM_NO" Type="varchar2" MaxLength="30" />
+          <Property Name="COM_SUB_NO" Type="varchar2" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="MED_CURE_MAIN">
+          <Key>
+            <PropertyRef Name="CURE_ID" />
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="CURE_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="RECIPE_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="RECIPE_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="CALCIUM_ION" Type="number" Precision="10" Scale="2" />
+          <Property Name="CURE_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="DOCTOR_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="RECIPE_DATE" Type="date" />
+          <Property Name="BLOOW_FLOW" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_FLOW" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_TEMPERATURE" Type="number" Precision="10" Scale="1" />
+          <Property Name="UFR" Type="number" Precision="10" Scale="2" />
+          <Property Name="SODION" Type="number" Precision="10" Scale="2" />
+          <Property Name="POTASSIUM_ION" Type="number" Precision="10" Scale="2" />
+          <Property Name="PERFORM_SCHEDULE" Type="date" />
+          <Property Name="NURSE_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="PURIFICATION_MODE" Type="varchar2" MaxLength="50" />
+          <Property Name="CLEAN_UP_TIMES" Type="number" Precision="5" Scale="0" />
+          <Property Name="FREQUENCY_HOURS" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEGIN_TIME" Type="date" />
+          <Property Name="END_TIME" Type="date" />
+          <Property Name="LAST_TIME_DRY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEFORE_DRY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="AFTER_DRY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEFORE_SYSTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEFORE_DIASTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="AFTER_SYSTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="AFTER_DIASTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="DRY_WATER_VALUE" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEFORE_TEMPERATURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="AFTER_TEMPERATURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="BEFORE_HEART_RATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="AFTER_HEART_RATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="PRIMARY_NURSE" Type="varchar2" MaxLength="40" />
+          <Property Name="PRIMARY_DOCTOR" Type="varchar2" MaxLength="40" />
+          <Property Name="PUNCTURE_NURSE" Type="varchar2" MaxLength="40" />
+          <Property Name="MACHINE_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="VASCULAR_ACCESS_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="HEPARIN_SPECIES" Type="varchar2" MaxLength="40" />
+          <Property Name="FIRST_HEPARIN" Type="number" Precision="10" Scale="2" />
+          <Property Name="DOSIS_SUSTENTATIVA" Type="number" Precision="5" Scale="2" />
+          <Property Name="MACHINE_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="PURIFIER_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PURIFIER_M2" Type="number" Precision="10" Scale="2" />
+          <Property Name="USE_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="REUSE_TIMES" Type="number" Precision="10" Scale="2" />
+          <Property Name="A_LIQUID" Type="varchar2" MaxLength="40" />
+          <Property Name="B_LIQUID" Type="varchar2" MaxLength="40" />
+          <Property Name="BIRCARBONATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="AMYLACEUM" Type="number" Precision="10" Scale="2" />
+          <Property Name="SUMMARY" Type="varchar2" MaxLength="4000" />
+          <Property Name="CURE_CREATE_DATE" Type="date" />
+          <Property Name="VASCULAR_ACCESS_FIRM" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_GLIDE" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_SWELLING" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_ERRHYISIS" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_THROMBUS" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_BLOOD" Type="varchar2" MaxLength="1" />
+          <Property Name="FILTRATION_DISPLACEMENT_LIQUID" Type="number" Precision="10" Scale="2" />
+          <Property Name="FILTRATION_PERCOLATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="DISPLACEMENT_LIQUID" Type="number" Precision="10" Scale="2" />
+          <Property Name="PERCOLATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="DOCTOR_ADVICE" Type="varchar2" MaxLength="2000" />
+          <Property Name="SUMMARY2" Type="varchar2" MaxLength="500" />
+          <Property Name="CHECK_NURSE" Type="varchar2" MaxLength="500" />
+          <Property Name="FIRST_DRUG_UNIT" Type="varchar2" MaxLength="500" />
+          <Property Name="SECOND_DRUG_UNIT" Type="varchar2" MaxLength="500" />
+          <Property Name="VEIN" Type="varchar2" MaxLength="500" />
+          <Property Name="BEFORE_DRY_WEIGHT_TAG" Type="varchar2" MaxLength="200" />
+          <Property Name="AFTER_DRY_WEIGHT_TAG" Type="varchar2" MaxLength="200" />
+          <Property Name="REUSE_TIMES_TAG" Type="varchar2" MaxLength="200" />
+          <Property Name="MACHINE_ID_TAG" Type="varchar2" MaxLength="200" />
+          <Property Name="BLOOD_UP" Type="varchar2" MaxLength="50" />
+          <Property Name="BLOOD_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="BLOOD_TRANSFUSION" Type="varchar2" MaxLength="50" />
+          <Property Name="COAGULATION_IN_DIALYSER" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_CLEAN" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_RED_HOT" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_ECCHYMOSIS" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_TREMOR" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_NOISE" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_VASCULAR_ELASTICITY" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_VASCULAR_OTHER" Type="varchar2" MaxLength="500" />
+          <Property Name="IN_BASKET_WOUND_ALLERGY" Type="varchar2" MaxLength="50" />
+          <Property Name="IN_BASKET_PLASTER_ALLERGY" Type="varchar2" MaxLength="50" />
+          <Property Name="VASCULAR_ACCESS_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="SUBJECTIVE_COMFORT" Type="varchar2" MaxLength="50" />
+          <Property Name="DRY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="DRY_WEIGHT_TAG" Type="varchar2" MaxLength="50" />
+          <Property Name="VASCULAR_ACCESS_STATE" Type="varchar2" MaxLength="1" />
+          <Property Name="MACHINE_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="BEFORE_BP" Type="number" Precision="10" Scale="0" />
+          <Property Name="AFTER_BP" Type="number" Precision="10" Scale="0" />
+          <Property Name="SUMMARY3" Type="varchar2" MaxLength="2000" />
+        </EntityType>
+        <EntityType Name="MED_HEMO_RECIPE">
+          <Key>
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="RECIPE_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="PATIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="RECIPE_DATE" Type="date" />
+          <Property Name="PURIFICATION_MODE" Type="varchar2" MaxLength="50" />
+          <Property Name="DRY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="FREQUENCY_WEEK" Type="number" Precision="2" Scale="0" />
+          <Property Name="FREQUENCY_TIMES" Type="number" Precision="2" Scale="0" />
+          <Property Name="FREQUENCY_HOURS" Type="number" Precision="3" Scale="1" />
+          <Property Name="SPKT_V" Type="number" Precision="10" Scale="2" />
+          <Property Name="URR" Type="number" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_MODEL" Type="varchar2" MaxLength="50" />
+          <Property Name="FIRST_PURIFIER_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="FIRST_PURIFIER_M2" Type="number" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_KOA" Type="number" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_KUF" Type="number" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_MODEL" Type="varchar2" MaxLength="50" />
+          <Property Name="SECOND_PURIFIER_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="SECOND_PURIFIER_M2" Type="number" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_KOA" Type="number" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_KUF" Type="number" Precision="10" Scale="2" />
+          <Property Name="SODION" Type="number" Precision="10" Scale="2" />
+          <Property Name="POTASSIUM_ION" Type="number" Precision="10" Scale="2" />
+          <Property Name="CALCIUM_ION" Type="number" Precision="10" Scale="2" />
+          <Property Name="BICARBONATE_RADICAL" Type="number" Precision="10" Scale="2" />
+          <Property Name="BLOOW_FLOW" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_FLOW" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_TEMPERATURE" Type="number" Precision="10" Scale="1" />
+          <Property Name="DISPLACEMENT_LIQUID" Type="number" Precision="10" Scale="2" />
+          <Property Name="BLOOD_DISPLACEMENT" Type="number" Precision="10" Scale="2" />
+          <Property Name="THERAPEUTIC_METHOD" Type="varchar2" MaxLength="50" />
+          <Property Name="FIRST_DRUG_NAME" Type="varchar2" MaxLength="100" />
+          <Property Name="FIRST_DRUG_DOSAGE" Type="varchar2" MaxLength="50" />
+          <Property Name="FIRST_DRUG_UNIT" Type="varchar2" MaxLength="50" />
+          <Property Name="FIRST_DRUG_MODE" Type="varchar2" MaxLength="50" />
+          <Property Name="SECOND_DRUG_NAME" Type="varchar2" MaxLength="100" />
+          <Property Name="SECOND_DRUG_DOSAGE" Type="varchar2" MaxLength="50" />
+          <Property Name="SECOND_DRUG_UNIT" Type="varchar2" MaxLength="50" />
+          <Property Name="SECOND_DRUG_MODE" Type="varchar2" MaxLength="50" />
+          <Property Name="USER_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="HEMODIALYSIS_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_ID" Type="varchar2" MaxLength="40" />
+          <Property Name="RECIPE_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="UFR" Type="number" Precision="10" Scale="2" />
+          <Property Name="TODAY_WEIGHT" Type="number" Precision="10" Scale="2" />
+          <Property Name="TODAY_BLOODA" Type="number" Precision="10" Scale="2" />
+          <Property Name="TODAY_BLOODB" Type="number" Precision="10" Scale="2" />
+          <Property Name="REMARK" Type="varchar2" MaxLength="2000" />
+          <Property Name="TODAY_BLOODP" Type="number" Precision="10" Scale="0" />
+        </EntityType>
+        <EntityType Name="MED_HEMODIALYSIS_PARAMETERS">
+          <Key>
+            <PropertyRef Name="HEMODIALYSIS_PARAMETERS_ID" />
+            <PropertyRef Name="CURE_ID" />
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="HEMODIALYSIS_PARAMETERS_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="CURE_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="RECIPE_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="CREATE_DATE" Type="date" />
+          <Property Name="VENOUS_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="TRANSMEMBRANE_PRESSURE" Type="number" Precision="10" Scale="0" />
+          <Property Name="TEMPERATURE" Type="number" Precision="10" Scale="1" />
+          <Property Name="SYSTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIASTOLIC_PRESSURE" Type="number" Precision="10" Scale="2" />
+          <Property Name="CARDIOTACH" Type="number" Precision="10" Scale="0" />
+          <Property Name="BREATH" Type="number" Precision="10" Scale="0" />
+          <Property Name="KT_V" Type="char" MaxLength="10" />
+          <Property Name="CURE_MODE" Type="varchar2" MaxLength="200" />
+          <Property Name="CLINICAL_MANIFESTATION" Type="varchar2" MaxLength="200" />
+          <Property Name="BLOOD_FLOW" Type="number" Precision="10" Scale="2" />
+          <Property Name="SODIUM_ION" Type="number" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_RATE" Type="number" Precision="10" Scale="2" />
+          <Property Name="URF" Type="number" Precision="10" Scale="2" />
+          <Property Name="CONDUCTIVITY" Type="number" Precision="10" Scale="2" />
+          <Property Name="NURSE_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="DISPLACEMENT" Type="number" Precision="10" Scale="2" />
+          <Property Name="VASCULAR_ACCESS_ERRHYISIS" Type="varchar2" MaxLength="1" />
+          <Property Name="VASCULAR_ACCESS_GLIDE" Type="varchar2" MaxLength="1" />
+          <Property Name="EXTENDED_FIELD_1" Type="varchar2" MaxLength="500" />
+          <Property Name="EXTENDED_FIELD_2" Type="varchar2" MaxLength="500" />
+          <Property Name="EXTENDED_FIELD_3" Type="varchar2" MaxLength="500" />
+          <Property Name="EXTENDED_FIELD_4" Type="varchar2" MaxLength="500" />
+          <Property Name="EXTENDED_FIELD_5" Type="varchar2" MaxLength="500" />
+          <Property Name="ANTICOAGULANT" Type="number" Precision="10" Scale="2" />
+          <Property Name="VENOUS_PRESSURE_UNIT" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="MED_PATIENT_SCHEDULE">
+          <Key>
+            <PropertyRef Name="PATIENT_SCHEDULE_ID" />
+          </Key>
+          <Property Name="PATIENT_SCHEDULE_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="PATIENT_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="MONITOR_LABEL" Type="varchar2" MaxLength="50" />
+          <Property Name="DIALYSIS_DATE" Type="date" />
+          <Property Name="BANCI_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="DIALYSIS_ROOM_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="BED_NUMBER" Type="varchar2" MaxLength="50" />
+          <Property Name="START_TIME" Type="date" />
+          <Property Name="END_TIME" Type="date" />
+          <Property Name="STATUS" Type="char" MaxLength="1" />
+          <Property Name="HEMODIALYSIS_ID" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="REMARK" Type="varchar2" MaxLength="200" />
+          <Property Name="RECIPE_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="PURIFIER_MODEL_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="USER_ID" Type="varchar2" MaxLength="50" />
+          <Property Name="FOCUS_LEVEL" Type="varchar2" MaxLength="1" />
+          <Property Name="PURIFICATION_MODE" Type="varchar2" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MED_PATIENTS">
+          <Key>
+            <PropertyRef Name="HEMODIALYSIS_ID" />
+          </Key>
+          <Property Name="HEMODIALYSIS_ID" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="PATIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="SEX" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTHDAY" Type="date" />
+          <Property Name="AGE" Type="number" Precision="3" Scale="0" />
+          <Property Name="NATIVEPLACE" Type="varchar2" MaxLength="50" />
+          <Property Name="JOB" Type="varchar2" MaxLength="50" />
+          <Property Name="MARITAL" Type="varchar2" MaxLength="50" />
+          <Property Name="CREDENTIALS_TYPE" Type="varchar2" MaxLength="20" />
+          <Property Name="CREDENTIALS_NUMBER" Type="varchar2" MaxLength="50" />
+          <Property Name="EDUCATION" Type="varchar2" MaxLength="50" />
+          <Property Name="NATION" Type="varchar2" MaxLength="50" />
+          <Property Name="WORK_TELEPHONE" Type="varchar2" MaxLength="50" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="200" />
+          <Property Name="MEDICAL_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="TELEPHONE" Type="varchar2" MaxLength="50" />
+          <Property Name="TIME_TYPE" Type="varchar2" MaxLength="50" />
+          <Property Name="SPECIFIC_TIME" Type="date" />
+          <Property Name="ADMISSION_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="IS_NEW" Type="char" MaxLength="1" />
+          <Property Name="WHAT_HOSPITAL_IN" Type="varchar2" MaxLength="200" />
+          <Property Name="WHAT_DEPARTMENT_IN" Type="varchar2" MaxLength="200" />
+          <Property Name="FIRST_VISIT" Type="varchar2" MaxLength="200" />
+          <Property Name="DIAGNOSE" Type="varchar2" MaxLength="200" />
+          <Property Name="LEAVE_HOSPITAL_TIME" Type="date" />
+          <Property Name="INFECTIOUS_CHECK_RESULT" Type="varchar2" MaxLength="200" />
+          <Property Name="INPUT_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="VISIT_ID" Type="number" Precision="2" Scale="0" />
+          <Property Name="WARD_CODE" Type="varchar2" MaxLength="50" />
+          <Property Name="BED_NO" Type="varchar2" MaxLength="50" />
+          <Property Name="CREATE_DATE" Type="date" />
+          <Property Name="IS_DELETE" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MED_STAFF_DICT">
+          <Key>
+            <PropertyRef Name="EMP_NO" />
+          </Key>
+          <Property Name="EMP_NO" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="DEPT_CODE" Type="varchar2" MaxLength="8" />
+          <Property Name="NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="INPUT_CODE" Type="varchar2" MaxLength="8" />
+          <Property Name="JOB" Type="varchar2" MaxLength="40" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="USER_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="IS_DELETE" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MED_USERS">
+          <Key>
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="USER_ID" Type="varchar2" MaxLength="36" Nullable="false" />
+          <Property Name="LOGIN_NAME" Type="varchar2" MaxLength="36" Nullable="false" />
+          <Property Name="LOGIN_PWD" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="USER_NAME" Type="varchar2" MaxLength="160" Nullable="false" />
+          <Property Name="IS_VALID" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CREATED_DATE" Type="date" Nullable="false" />
+          <Property Name="DEPT_ID" Type="varchar2" MaxLength="200" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="200" />
+        </EntityType>
+        <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="MED_COMMON_ITEMLIST" EntityType="Self.MED_COMMON_ITEMLIST" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_CURE_DRUG" EntityType="Self.MED_CURE_DRUG" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_CURE_MAIN" EntityType="Self.MED_CURE_MAIN" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_HEMO_RECIPE" EntityType="Self.MED_HEMO_RECIPE" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_HEMODIALYSIS_PARAMETERS" EntityType="Self.MED_HEMODIALYSIS_PARAMETERS" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_PATIENT_SCHEDULE" EntityType="Self.MED_PATIENT_SCHEDULE" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_PATIENTS" EntityType="Self.MED_PATIENTS" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_STAFF_DICT" EntityType="Self.MED_STAFF_DICT" Schema="MEDHEMOJL" store:Type="Tables" />
+          <EntitySet Name="MED_USERS" EntityType="Self.MED_USERS" Schema="MEDHEMOJL" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="hemo" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="MED_CURE_MAIN" EntityType="Model.MED_CURE_MAIN" />
+          <EntitySet Name="MED_STAFF_DICT" EntityType="Model.MED_STAFF_DICT" />
+          <EntitySet Name="MED_PATIENTS" EntityType="Model.MED_PATIENTS" />
+          <EntitySet Name="MED_PATIENT_SCHEDULE" EntityType="Model.MED_PATIENT_SCHEDULE" />
+          <EntitySet Name="MED_CURE_DRUG" EntityType="Model.MED_CURE_DRUG" />
+          <EntitySet Name="MED_COMMON_ITEMLIST" EntityType="Model.MED_COMMON_ITEMLIST" />
+          <EntitySet Name="MED_HEMO_RECIPE" EntityType="Model.MED_HEMO_RECIPE" />
+          <EntitySet Name="MED_HEMODIALYSIS_PARAMETERS" EntityType="Model.MED_HEMODIALYSIS_PARAMETERS" />
+          <EntitySet Name="MED_USERS" EntityType="Model.MED_USER" />
+          <EntitySet Name="MED_PATIENT_PROGRESS_NOTE" EntityType="Model.MED_PATIENT_PROGRESS_NOTE" />
+          <EntitySet Name="MED_CURE_LONGDRUG" EntityType="Model.MED_CURE_LONGDRUG" />
+          <EntitySet Name="MED_ESTIMATE_SUFFICIENCY" EntityType="Model.MED_ESTIMATE_SUFFICIENCY" />
+        </EntityContainer>
+        <EntityType Name="MED_CURE_MAIN">
+          <Key>
+            <PropertyRef Name="CURE_ID" />
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="CURE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CALCIUM_ION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CURE_STATUS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DOCTOR_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_DATE" Type="DateTime" />
+          <Property Name="BLOOW_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_TEMPERATURE" Type="Decimal" Precision="10" Scale="1" />
+          <Property Name="UFR" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SODION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="POTASSIUM_ION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="PERFORM_SCHEDULE" Type="DateTime" />
+          <Property Name="NURSE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PURIFICATION_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CLEAN_UP_TIMES" Type="Int16" />
+          <Property Name="FREQUENCY_HOURS" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEGIN_TIME" Type="DateTime" />
+          <Property Name="END_TIME" Type="DateTime" />
+          <Property Name="LAST_TIME_DRY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEFORE_DRY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AFTER_DRY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEFORE_SYSTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEFORE_DIASTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AFTER_SYSTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AFTER_DIASTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DRY_WATER_VALUE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEFORE_TEMPERATURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AFTER_TEMPERATURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BEFORE_HEART_RATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AFTER_HEART_RATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="PRIMARY_NURSE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PRIMARY_DOCTOR" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PUNCTURE_NURSE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="MACHINE_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="HEPARIN_SPECIES" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_HEPARIN" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DOSIS_SUSTENTATIVA" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="MACHINE_TYPE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PURIFIER_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PURIFIER_M2" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="USE_TYPE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="REUSE_TIMES" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="A_LIQUID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="B_LIQUID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="BIRCARBONATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AMYLACEUM" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SUMMARY" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="CURE_CREATE_DATE" Type="DateTime" />
+          <Property Name="VASCULAR_ACCESS_FIRM" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_GLIDE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_SWELLING" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_ERRHYISIS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_THROMBUS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_BLOOD" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="FILTRATION_DISPLACEMENT_LIQUID" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FILTRATION_PERCOLATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DISPLACEMENT_LIQUID" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="PERCOLATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DOCTOR_ADVICE" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="SUMMARY2" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CHECK_NURSE" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_DRUG_UNIT" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_DRUG_UNIT" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="VEIN" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="BEFORE_DRY_WEIGHT_TAG" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="AFTER_DRY_WEIGHT_TAG" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="REUSE_TIMES_TAG" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MACHINE_ID_TAG" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="BLOOD_UP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BLOOD_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BLOOD_TRANSFUSION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="COAGULATION_IN_DIALYSER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_CLEAN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_RED_HOT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_ECCHYMOSIS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_TREMOR" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_NOISE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_VASCULAR_ELASTICITY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_VASCULAR_OTHER" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_WOUND_ALLERGY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IN_BASKET_PLASTER_ALLERGY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SUBJECTIVE_COMFORT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DRY_WEIGHT_TAG" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_STATE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="MACHINE_STATUS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="BEFORE_BP" Type="Int32" />
+          <Property Name="AFTER_BP" Type="Int32" />
+          <Property Name="SUMMARY3" Type="String" Unicode="false" FixedLength="false" MaxLength="2000" />
+          <Property Name="DISPLACEMENT_MODE" Type="String" Unicode="false" FixedLength="false" MaxLength="50" />
+          <Property Name="DISPLACEMENT_RECIPE" Type="String" Unicode="false" FixedLength="false" MaxLength="50" />
+          <Property Name="DISPLACEMENT_SPECIAL_ADJUST" Type="String" Unicode="false" FixedLength="false" MaxLength="500" />
+          <Property Name="ANTICOAGULANT_USE" Type="String" Unicode="false" FixedLength="false" MaxLength="500" />
+          <Property Name="SPECIAL_MATTER" Type="String" Unicode="false" FixedLength="false" MaxLength="500" />
+          <Property Name="UFR2" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DISPLACEMENT_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="UF" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SUM_UF" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="VASCULAR_ACCESS_BLOOD_INFECT" Type="String" Unicode="false" FixedLength="false" MaxLength="1" />
+          <Property Name="FOCUS_LEVEL" Type="String" Unicode="false" FixedLength="false" MaxLength="50" />
+          <Property Name="SENSES" Type="String" Unicode="false" FixedLength="false" MaxLength="50" />
+          <Property Name="ALLERGIC" Type="String" Unicode="false" FixedLength="false" MaxLength="50" />
+          <Property Name="BT" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="BP" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="BR" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="AFTERBT" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="AFTERBP" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="AFTERBR" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="FREQUENCY_MINUTE" Type="Decimal" Scale="2" Precision="10" />
+          <Property Name="IN_BED" Type="String" Unicode="false" FixedLength="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MED_STAFF_DICT">
+          <Key>
+            <PropertyRef Name="EMP_NO" />
+          </Key>
+          <Property Name="EMP_NO" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="DEPT_CODE" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="INPUT_CODE" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="JOB" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="IS_DELETE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MED_PATIENTS">
+          <Key>
+            <PropertyRef Name="HEMODIALYSIS_ID" />
+          </Key>
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PATIENT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NAME" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SEX" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="BIRTHDAY" Type="DateTime" />
+          <Property Name="AGE" Type="Int16" />
+          <Property Name="NATIVEPLACE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="JOB" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MARITAL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CREDENTIALS_TYPE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CREDENTIALS_NUMBER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EDUCATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="WORK_TELEPHONE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ADDRESS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MEDICAL_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TELEPHONE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TIME_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SPECIFIC_TIME" Type="DateTime" />
+          <Property Name="ADMISSION_NUMBER" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="IS_NEW" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="WHAT_HOSPITAL_IN" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="WHAT_DEPARTMENT_IN" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_VISIT" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DIAGNOSE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="LEAVE_HOSPITAL_TIME" Type="DateTime" />
+          <Property Name="INFECTIOUS_CHECK_RESULT" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="INPUT_CODE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="VISIT_ID" Type="Int16" />
+          <Property Name="WARD_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BED_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CREATE_DATE" Type="DateTime" />
+          <Property Name="IS_DELETE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MED_PATIENT_SCHEDULE">
+          <Key>
+            <PropertyRef Name="PATIENT_SCHEDULE_ID" />
+          </Key>
+          <Property Name="PATIENT_SCHEDULE_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PATIENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MONITOR_LABEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DIALYSIS_DATE" Type="DateTime" />
+          <Property Name="BANCI_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DIALYSIS_ROOM_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BED_NUMBER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="START_TIME" Type="DateTime" />
+          <Property Name="END_TIME" Type="DateTime" />
+          <Property Name="STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="REMARK" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PURIFIER_MODEL_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FOCUS_LEVEL" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="PURIFICATION_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IS_CRRT" Type="String" Unicode="false" FixedLength="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MED_CURE_DRUG">
+          <Key>
+            <PropertyRef Name="CURE_DRUG_ID" />
+          </Key>
+          <Property Name="CURE_DRUG_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="CURE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRUG_CODE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="DRUG_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRUG_TIMES" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ADMINISTRATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOSAGE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOSAGE_UNITS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="REMARK" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="EXECUTE_STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DOCTOR_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="CREATE_DATE" Type="DateTime" />
+          <Property Name="DRUG_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRUG_TIMETYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRUG_DAYS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EXEC_DATE" Type="DateTime" />
+          <Property Name="DRUG_NURSE_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PATIENT_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="COM_NO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="COM_SUB_NO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MED_COMMON_ITEMLIST">
+          <Key>
+            <PropertyRef Name="ITEM_ID" />
+          </Key>
+          <Property Name="ITEM_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_VALUE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_NAME" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="ORDER_NUMBER" Type="Int32" />
+        </EntityType>
+        <EntityType Name="MED_HEMO_RECIPE">
+          <Key>
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="RECIPE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PATIENT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_DATE" Type="DateTime" />
+          <Property Name="PURIFICATION_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FREQUENCY_WEEK" Type="Int16" />
+          <Property Name="FREQUENCY_TIMES" Type="Int16" />
+          <Property Name="FREQUENCY_HOURS" Type="Decimal" Precision="3" Scale="1" />
+          <Property Name="SPKT_V" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="URR" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_MODEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_PURIFIER_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_PURIFIER_M2" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_KOA" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FIRST_PURIFIER_KUF" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_MODEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_PURIFIER_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_PURIFIER_M2" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_KOA" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SECOND_PURIFIER_KUF" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SODION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="POTASSIUM_ION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CALCIUM_ION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BICARBONATE_RADICAL" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BLOOW_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_TEMPERATURE" Type="Decimal" Precision="10" Scale="1" />
+          <Property Name="DISPLACEMENT_LIQUID" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="BLOOD_DISPLACEMENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="THERAPEUTIC_METHOD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_DRUG_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_DRUG_DOSAGE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_DRUG_UNIT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_DRUG_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_DRUG_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_DRUG_DOSAGE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_DRUG_UNIT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SECOND_DRUG_MODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UFR" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TODAY_WEIGHT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TODAY_BLOODA" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TODAY_BLOODB" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="REMARK" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="TODAY_BLOODP" Type="Int32" />
+        </EntityType>
+        <EntityType Name="MED_HEMODIALYSIS_PARAMETERS">
+          <Key>
+            <PropertyRef Name="HEMODIALYSIS_PARAMETERS_ID" />
+            <PropertyRef Name="CURE_ID" />
+            <PropertyRef Name="RECIPE_ID" />
+          </Key>
+          <Property Name="HEMODIALYSIS_PARAMETERS_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="CURE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RECIPE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CREATE_DATE" Type="DateTime" />
+          <Property Name="VENOUS_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TRANSMEMBRANE_PRESSURE" Type="Int32" />
+          <Property Name="TEMPERATURE" Type="Decimal" Precision="10" Scale="1" />
+          <Property Name="SYSTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIASTOLIC_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CARDIOTACH" Type="Int32" />
+          <Property Name="BREATH" Type="Int32" />
+          <Property Name="KT_V" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="CURE_MODE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="CLINICAL_MANIFESTATION" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="BLOOD_FLOW" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SODIUM_ION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DIALYSATE_RATE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="URF" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CONDUCTIVITY" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="NURSE_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLACEMENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="VASCULAR_ACCESS_ERRHYISIS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="VASCULAR_ACCESS_GLIDE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_FIELD_1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_FIELD_2" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_FIELD_3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_FIELD_4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EXTENDED_FIELD_5" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ANTICOAGULANT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="VENOUS_PRESSURE_UNIT" Type="String" Unicode="false" FixedLength="false" MaxLength="10" />
+          <Property Name="ARTERY_PRESSURE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CRRT_CLASS" Type="String" Unicode="false" FixedLength="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MED_USER">
+          <Key>
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="false" />
+          <Property Name="LOGIN_NAME" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="false" />
+          <Property Name="LOGIN_PWD" Type="String" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NAME" Type="String" Nullable="false" MaxLength="160" FixedLength="false" Unicode="false" />
+          <Property Name="IS_VALID" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DEPT_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MEMO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MED_PATIENT_PROGRESS_NOTE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PATIENT_ID" Type="String" Nullable="true" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="true" />
+          <Property Name="PROGRESS_NODE" Type="String" Nullable="true" />
+          <Property Name="DOCTOR_ID" Type="String" Nullable="true" />
+          <Property Name="CREATE_DATE" Type="DateTime" Nullable="true" />
+          <Property Name="IS_DELETE" Type="String" Nullable="true" />
+          <Property Name="COMPLAINTS" Type="String" Nullable="true" />
+          <Property Name="CAPACITY_CONTROL" Type="String" Nullable="true" />
+          <Property Name="DRY_WEIHGT" Type="String" Nullable="true" />
+          <Property Name="MAX_DRY_WEIHGT" Type="String" Nullable="true" />
+          <Property Name="PERCENT_DRY_WEIGHT" Type="String" Nullable="true" />
+          <Property Name="BLOOD_CONTROL" Type="String" Nullable="true" />
+          <Property Name="HIGH_BLOOD_PRESSURE" Type="String" Nullable="true" />
+          <Property Name="LOW_BLOOD_PRESSURE" Type="String" Nullable="true" />
+          <Property Name="VASCULAR_ACCESS" Type="String" Nullable="true" />
+          <Property Name="THERAPEUTIC_METHOD" Type="String" Nullable="true" />
+          <Property Name="ERYTHROPOIETIN" Type="String" Nullable="true" />
+          <Property Name="PURIFICATION_MODE" Type="String" Nullable="true" />
+          <Property Name="COMPLICATION" Type="String" Nullable="true" />
+          <Property Name="VASCULAR_ACCESS_NOTE" Type="String" Nullable="true" />
+          <Property Name="THERAPEUTIC_METHOD_NOTE" Type="String" Nullable="true" />
+          <Property Name="ANEMIA_CORRECTION" Type="String" Nullable="true" />
+          <Property Name="ANEMIA_CORRECTION_NOTE" Type="String" Nullable="true" />
+          <Property Name="ANEMIA_CORRECTION_BAD" Type="String" Nullable="true" />
+          <Property Name="BONE_MINERAL" Type="String" Nullable="true" />
+          <Property Name="BONE_MINERAL_NOTE" Type="String" Nullable="true" />
+          <Property Name="BONE_MINERAL_BAD" Type="String" Nullable="true" />
+          <Property Name="NUTRITIONAL_STATUS" Type="String" Nullable="true" />
+          <Property Name="NUTRITIONAL_STATUS_NOTE" Type="String" Nullable="true" />
+          <Property Name="NUTRITIONAL_STATUS_BAD" Type="String" Nullable="true" />
+          <Property Name="VASCULAR_ACCESS_CHANGE" Type="String" Nullable="true" />
+          <Property Name="THERAPEUTIC_METHOD_CHANGE" Type="String" Nullable="true" />
+          <Property Name="COMPLAINTS_CONTENT" Type="String" Nullable="true" />
+          <Property Name="VASCULAR_ACCESS_SUGADJ" Type="String" Nullable="true" />
+          <Property Name="THERAPEUTIC_METHOD_SUGADJ" Type="String" Nullable="true" />
+          <Property Name="ANEMIA_CORRECTION_SUGADJ" Type="String" Nullable="true" />
+          <Property Name="BONE_MINERAL_SUGADJ" Type="String" Nullable="true" />
+          <Property Name="NUTRITIONAL_STATUS_SUGADJ" Type="String" Nullable="true" />
+          </EntityType>
+        <EntityType Name="MED_CURE_LONGDRUG">
+          <Key>
+            <PropertyRef Name="CURE_DRUG_ID" />
+          </Key>
+          <Property Name="CURE_DRUG_ID" Type="String" Nullable="false" annotation:StoreGeneratedPattern="None" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="true" />
+          <Property Name="PATIENT_ID" Type="String" Nullable="true" />
+          <Property Name="CURE_ID" Type="String" Nullable="true" />
+          <Property Name="RECIPE_ID" Type="String" Nullable="true" />
+          <Property Name="DRUG_CODE" Type="String" Nullable="true" />
+          <Property Name="DRUG_NAME" Type="String" Nullable="true" />
+          <Property Name="DRUG_TIMES" Type="String" Nullable="true" />
+          <Property Name="ADMINISTRATION" Type="String" Nullable="true" />
+          <Property Name="DOSAGE" Type="String" Nullable="true" />
+          <Property Name="DOSAGE_UNITS" Type="String" Nullable="true" />
+          <Property Name="REMARK" Type="String" Nullable="true" />
+          <Property Name="STATUS" Type="String" Nullable="true" />
+          <Property Name="EXECUTE_STATUS" Type="String" Nullable="true" />
+          <Property Name="DOCTOR_ID" Type="String" Nullable="true" />
+          <Property Name="CREATE_DATE" Type="DateTime" Nullable="true" />
+          <Property Name="DRUG_MODE" Type="String" Nullable="true" />
+          <Property Name="DRUG_TIMETYPE" Type="String" Nullable="true" />
+          <Property Name="DRUG_DAYS" Type="String" Nullable="true" />
+          <Property Name="EXEC_DATE" Type="DateTime" Nullable="true" />
+          <Property Name="DRUG_NURSE_ID" Type="String" Nullable="true" />
+          <Property Name="COM_NO" Type="String" Nullable="true" />
+          <Property Name="COM_SUB_NO" Type="String" Nullable="true" />
+        </EntityType>
+        <EntityType Name="MED_ESTIMATE_SUFFICIENCY">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" Nullable="false" annotation:StoreGeneratedPattern="None" />
+          <Property Name="HEMODIALYSIS_ID" Type="String" Nullable="true" />
+          <Property Name="SPKT_V" Type="String" Nullable="true" />
+          <Property Name="BEFORE_BLOODUREA" Type="String" Nullable="true" />
+          <Property Name="AFTER_BLOODUREA" Type="String" Nullable="true" />
+          <Property Name="TIME" Type="String" Nullable="true" />
+          <Property Name="UF" Type="String" Nullable="true" />
+          <Property Name="WEIGHT" Type="String" Nullable="true" />
+          <Property Name="CREATE_DATE" Type="DateTime" Nullable="true" />
+          <Property Name="URR" Type="String" Nullable="true" />
+          <Property Name="IS_DELETE" Type="String" Nullable="true" />
+          <Property Name="TS" Type="String" Nullable="true" />
+          <Property Name="SI" Type="String" Nullable="true" />
+          <Property Name="TIBC" Type="String" Nullable="true" />
+          <Property Name="FLAG" Type="String" Nullable="true" />
+          <Property Name="SCR" Type="String" Nullable="true" />
+          <Property Name="AGE" Type="String" Nullable="true" />
+          <Property Name="IS_FEMALE" Type="String" Nullable="true" />
+          <Property Name="IS_BLACK" Type="String" Nullable="true" />
+          <Property Name="GFR" Type="String" Nullable="true" />
+          <Property Name="CCR" Type="String" Nullable="true" />
+          </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="hemo">
+          <EntitySetMapping Name="MED_CURE_MAIN">
+            <EntityTypeMapping TypeName="Model.MED_CURE_MAIN">
+              <MappingFragment StoreEntitySet="MED_CURE_MAIN">
+                <ScalarProperty Name="AFTER_BP" ColumnName="AFTER_BP" />
+                <ScalarProperty Name="BEFORE_BP" ColumnName="BEFORE_BP" />
+                <ScalarProperty Name="MACHINE_STATUS" ColumnName="MACHINE_STATUS" />
+                <ScalarProperty Name="VASCULAR_ACCESS_STATE" ColumnName="VASCULAR_ACCESS_STATE" />
+                <ScalarProperty Name="DRY_WEIGHT_TAG" ColumnName="DRY_WEIGHT_TAG" />
+                <ScalarProperty Name="DRY_WEIGHT" ColumnName="DRY_WEIGHT" />
+                <ScalarProperty Name="SUBJECTIVE_COMFORT" ColumnName="SUBJECTIVE_COMFORT" />
+                <ScalarProperty Name="VASCULAR_ACCESS_TYPE" ColumnName="VASCULAR_ACCESS_TYPE" />
+                <ScalarProperty Name="IN_BASKET_PLASTER_ALLERGY" ColumnName="IN_BASKET_PLASTER_ALLERGY" />
+                <ScalarProperty Name="IN_BASKET_WOUND_ALLERGY" ColumnName="IN_BASKET_WOUND_ALLERGY" />
+                <ScalarProperty Name="IN_BASKET_VASCULAR_OTHER" ColumnName="IN_BASKET_VASCULAR_OTHER" />
+                <ScalarProperty Name="IN_BASKET_VASCULAR_ELASTICITY" ColumnName="IN_BASKET_VASCULAR_ELASTICITY" />
+                <ScalarProperty Name="IN_BASKET_NOISE" ColumnName="IN_BASKET_NOISE" />
+                <ScalarProperty Name="IN_BASKET_TREMOR" ColumnName="IN_BASKET_TREMOR" />
+                <ScalarProperty Name="IN_BASKET_ECCHYMOSIS" ColumnName="IN_BASKET_ECCHYMOSIS" />
+                <ScalarProperty Name="IN_BASKET_RED_HOT" ColumnName="IN_BASKET_RED_HOT" />
+                <ScalarProperty Name="IN_BASKET_CLEAN" ColumnName="IN_BASKET_CLEAN" />
+                <ScalarProperty Name="COAGULATION_IN_DIALYSER" ColumnName="COAGULATION_IN_DIALYSER" />
+                <ScalarProperty Name="BLOOD_TRANSFUSION" ColumnName="BLOOD_TRANSFUSION" />
+                <ScalarProperty Name="BLOOD_TYPE" ColumnName="BLOOD_TYPE" />
+                <ScalarProperty Name="BLOOD_UP" ColumnName="BLOOD_UP" />
+                <ScalarProperty Name="MACHINE_ID_TAG" ColumnName="MACHINE_ID_TAG" />
+                <ScalarProperty Name="REUSE_TIMES_TAG" ColumnName="REUSE_TIMES_TAG" />
+                <ScalarProperty Name="AFTER_DRY_WEIGHT_TAG" ColumnName="AFTER_DRY_WEIGHT_TAG" />
+                <ScalarProperty Name="BEFORE_DRY_WEIGHT_TAG" ColumnName="BEFORE_DRY_WEIGHT_TAG" />
+                <ScalarProperty Name="VEIN" ColumnName="VEIN" />
+                <ScalarProperty Name="SECOND_DRUG_UNIT" ColumnName="SECOND_DRUG_UNIT" />
+                <ScalarProperty Name="FIRST_DRUG_UNIT" ColumnName="FIRST_DRUG_UNIT" />
+                <ScalarProperty Name="CHECK_NURSE" ColumnName="CHECK_NURSE" />
+                <ScalarProperty Name="SUMMARY2" ColumnName="SUMMARY2" />
+                <ScalarProperty Name="DOCTOR_ADVICE" ColumnName="DOCTOR_ADVICE" />
+                <ScalarProperty Name="PERCOLATE" ColumnName="PERCOLATE" />
+                <ScalarProperty Name="DISPLACEMENT_LIQUID" ColumnName="DISPLACEMENT_LIQUID" />
+                <ScalarProperty Name="FILTRATION_PERCOLATE" ColumnName="FILTRATION_PERCOLATE" />
+                <ScalarProperty Name="FILTRATION_DISPLACEMENT_LIQUID" ColumnName="FILTRATION_DISPLACEMENT_LIQUID" />
+                <ScalarProperty Name="VASCULAR_ACCESS_BLOOD" ColumnName="VASCULAR_ACCESS_BLOOD" />
+                <ScalarProperty Name="VASCULAR_ACCESS_THROMBUS" ColumnName="VASCULAR_ACCESS_THROMBUS" />
+                <ScalarProperty Name="VASCULAR_ACCESS_ERRHYISIS" ColumnName="VASCULAR_ACCESS_ERRHYISIS" />
+                <ScalarProperty Name="VASCULAR_ACCESS_SWELLING" ColumnName="VASCULAR_ACCESS_SWELLING" />
+                <ScalarProperty Name="VASCULAR_ACCESS_GLIDE" ColumnName="VASCULAR_ACCESS_GLIDE" />
+                <ScalarProperty Name="VASCULAR_ACCESS_FIRM" ColumnName="VASCULAR_ACCESS_FIRM" />
+                <ScalarProperty Name="CURE_CREATE_DATE" ColumnName="CURE_CREATE_DATE" />
+                <ScalarProperty Name="SUMMARY" ColumnName="SUMMARY" />
+                <ScalarProperty Name="AMYLACEUM" ColumnName="AMYLACEUM" />
+                <ScalarProperty Name="BIRCARBONATE" ColumnName="BIRCARBONATE" />
+                <ScalarProperty Name="B_LIQUID" ColumnName="B_LIQUID" />
+                <ScalarProperty Name="A_LIQUID" ColumnName="A_LIQUID" />
+                <ScalarProperty Name="REUSE_TIMES" ColumnName="REUSE_TIMES" />
+                <ScalarProperty Name="USE_TYPE" ColumnName="USE_TYPE" />
+                <ScalarProperty Name="PURIFIER_M2" ColumnName="PURIFIER_M2" />
+                <ScalarProperty Name="PURIFIER_NAME" ColumnName="PURIFIER_NAME" />
+                <ScalarProperty Name="MACHINE_TYPE" ColumnName="MACHINE_TYPE" />
+                <ScalarProperty Name="DOSIS_SUSTENTATIVA" ColumnName="DOSIS_SUSTENTATIVA" />
+                <ScalarProperty Name="FIRST_HEPARIN" ColumnName="FIRST_HEPARIN" />
+                <ScalarProperty Name="HEPARIN_SPECIES" ColumnName="HEPARIN_SPECIES" />
+                <ScalarProperty Name="VASCULAR_ACCESS_ID" ColumnName="VASCULAR_ACCESS_ID" />
+                <ScalarProperty Name="MACHINE_ID" ColumnName="MACHINE_ID" />
+                <ScalarProperty Name="PUNCTURE_NURSE" ColumnName="PUNCTURE_NURSE" />
+                <ScalarProperty Name="PRIMARY_DOCTOR" ColumnName="PRIMARY_DOCTOR" />
+                <ScalarProperty Name="PRIMARY_NURSE" ColumnName="PRIMARY_NURSE" />
+                <ScalarProperty Name="AFTER_HEART_RATE" ColumnName="AFTER_HEART_RATE" />
+                <ScalarProperty Name="BEFORE_HEART_RATE" ColumnName="BEFORE_HEART_RATE" />
+                <ScalarProperty Name="AFTER_TEMPERATURE" ColumnName="AFTER_TEMPERATURE" />
+                <ScalarProperty Name="BEFORE_TEMPERATURE" ColumnName="BEFORE_TEMPERATURE" />
+                <ScalarProperty Name="DRY_WATER_VALUE" ColumnName="DRY_WATER_VALUE" />
+                <ScalarProperty Name="AFTER_DIASTOLIC_PRESSURE" ColumnName="AFTER_DIASTOLIC_PRESSURE" />
+                <ScalarProperty Name="AFTER_SYSTOLIC_PRESSURE" ColumnName="AFTER_SYSTOLIC_PRESSURE" />
+                <ScalarProperty Name="BEFORE_DIASTOLIC_PRESSURE" ColumnName="BEFORE_DIASTOLIC_PRESSURE" />
+                <ScalarProperty Name="BEFORE_SYSTOLIC_PRESSURE" ColumnName="BEFORE_SYSTOLIC_PRESSURE" />
+                <ScalarProperty Name="AFTER_DRY_WEIGHT" ColumnName="AFTER_DRY_WEIGHT" />
+                <ScalarProperty Name="BEFORE_DRY_WEIGHT" ColumnName="BEFORE_DRY_WEIGHT" />
+                <ScalarProperty Name="LAST_TIME_DRY_WEIGHT" ColumnName="LAST_TIME_DRY_WEIGHT" />
+                <ScalarProperty Name="END_TIME" ColumnName="END_TIME" />
+                <ScalarProperty Name="BEGIN_TIME" ColumnName="BEGIN_TIME" />
+                <ScalarProperty Name="FREQUENCY_HOURS" ColumnName="FREQUENCY_HOURS" />
+                <ScalarProperty Name="CLEAN_UP_TIMES" ColumnName="CLEAN_UP_TIMES" />
+                <ScalarProperty Name="PURIFICATION_MODE" ColumnName="PURIFICATION_MODE" />
+                <ScalarProperty Name="NURSE_ID" ColumnName="NURSE_ID" />
+                <ScalarProperty Name="PERFORM_SCHEDULE" ColumnName="PERFORM_SCHEDULE" />
+                <ScalarProperty Name="POTASSIUM_ION" ColumnName="POTASSIUM_ION" />
+                <ScalarProperty Name="SODION" ColumnName="SODION" />
+                <ScalarProperty Name="UFR" ColumnName="UFR" />
+                <ScalarProperty Name="DIALYSATE_TEMPERATURE" ColumnName="DIALYSATE_TEMPERATURE" />
+                <ScalarProperty Name="DIALYSATE_FLOW" ColumnName="DIALYSATE_FLOW" />
+                <ScalarProperty Name="BLOOW_FLOW" ColumnName="BLOOW_FLOW" />
+                <ScalarProperty Name="RECIPE_DATE" ColumnName="RECIPE_DATE" />
+                <ScalarProperty Name="DOCTOR_ID" ColumnName="DOCTOR_ID" />
+                <ScalarProperty Name="CURE_STATUS" ColumnName="CURE_STATUS" />
+                <ScalarProperty Name="CALCIUM_ION" ColumnName="CALCIUM_ION" />
+                <ScalarProperty Name="RECIPE_TYPE" ColumnName="RECIPE_TYPE" />
+                <ScalarProperty Name="HEMODIALYSIS_ID" ColumnName="HEMODIALYSIS_ID" />
+                <ScalarProperty Name="RECIPE_ID" ColumnName="RECIPE_ID" />
+                <ScalarProperty Name="CURE_ID" ColumnName="CURE_ID" />
+                <ScalarProperty Name="SUMMARY3" ColumnName="SUMMARY3" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_STAFF_DICT">
+            <EntityTypeMapping TypeName="Model.MED_STAFF_DICT">
+              <MappingFragment StoreEntitySet="MED_STAFF_DICT">
+                <ScalarProperty Name="IS_DELETE" ColumnName="IS_DELETE" />
+                <ScalarProperty Name="USER_NAME" ColumnName="USER_NAME" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="JOB" ColumnName="JOB" />
+                <ScalarProperty Name="INPUT_CODE" ColumnName="INPUT_CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="DEPT_CODE" ColumnName="DEPT_CODE" />
+                <ScalarProperty Name="EMP_NO" ColumnName="EMP_NO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_PATIENTS">
+            <EntityTypeMapping TypeName="Model.MED_PATIENTS">
+              <MappingFragment StoreEntitySet="MED_PATIENTS">
+                <ScalarProperty Name="IS_DELETE" ColumnName="IS_DELETE" />
+                <ScalarProperty Name="CREATE_DATE" ColumnName="CREATE_DATE" />
+                <ScalarProperty Name="BED_NO" ColumnName="BED_NO" />
+                <ScalarProperty Name="WARD_CODE" ColumnName="WARD_CODE" />
+                <ScalarProperty Name="VISIT_ID" ColumnName="VISIT_ID" />
+                <ScalarProperty Name="INPUT_CODE" ColumnName="INPUT_CODE" />
+                <ScalarProperty Name="INFECTIOUS_CHECK_RESULT" ColumnName="INFECTIOUS_CHECK_RESULT" />
+                <ScalarProperty Name="LEAVE_HOSPITAL_TIME" ColumnName="LEAVE_HOSPITAL_TIME" />
+                <ScalarProperty Name="DIAGNOSE" ColumnName="DIAGNOSE" />
+                <ScalarProperty Name="FIRST_VISIT" ColumnName="FIRST_VISIT" />
+                <ScalarProperty Name="WHAT_DEPARTMENT_IN" ColumnName="WHAT_DEPARTMENT_IN" />
+                <ScalarProperty Name="WHAT_HOSPITAL_IN" ColumnName="WHAT_HOSPITAL_IN" />
+                <ScalarProperty Name="IS_NEW" ColumnName="IS_NEW" />
+                <ScalarProperty Name="ADMISSION_NUMBER" ColumnName="ADMISSION_NUMBER" />
+                <ScalarProperty Name="SPECIFIC_TIME" ColumnName="SPECIFIC_TIME" />
+                <ScalarProperty Name="TIME_TYPE" ColumnName="TIME_TYPE" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="MEDICAL_TYPE" ColumnName="MEDICAL_TYPE" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="WORK_TELEPHONE" ColumnName="WORK_TELEPHONE" />
+                <ScalarProperty Name="NATION" ColumnName="NATION" />
+                <ScalarProperty Name="EDUCATION" ColumnName="EDUCATION" />
+                <ScalarProperty Name="CREDENTIALS_NUMBER" ColumnName="CREDENTIALS_NUMBER" />
+                <ScalarProperty Name="CREDENTIALS_TYPE" ColumnName="CREDENTIALS_TYPE" />
+                <ScalarProperty Name="MARITAL" ColumnName="MARITAL" />
+                <ScalarProperty Name="JOB" ColumnName="JOB" />
+                <ScalarProperty Name="NATIVEPLACE" ColumnName="NATIVEPLACE" />
+                <ScalarProperty Name="AGE" ColumnName="AGE" />
+                <ScalarProperty Name="BIRTHDAY" ColumnName="BIRTHDAY" />
+                <ScalarProperty Name="SEX" ColumnName="SEX" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PATIENT_ID" ColumnName="PATIENT_ID" />
+                <ScalarProperty Name="HEMODIALYSIS_ID" ColumnName="HEMODIALYSIS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_PATIENT_SCHEDULE">
+            <EntityTypeMapping TypeName="Model.MED_PATIENT_SCHEDULE">
+              <MappingFragment StoreEntitySet="MED_PATIENT_SCHEDULE">
+                <ScalarProperty Name="PURIFICATION_MODE" ColumnName="PURIFICATION_MODE" />
+                <ScalarProperty Name="FOCUS_LEVEL" ColumnName="FOCUS_LEVEL" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="PURIFIER_MODEL_ID" ColumnName="PURIFIER_MODEL_ID" />
+                <ScalarProperty Name="RECIPE_ID" ColumnName="RECIPE_ID" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="HEMODIALYSIS_ID" ColumnName="HEMODIALYSIS_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="END_TIME" ColumnName="END_TIME" />
+                <ScalarProperty Name="START_TIME" ColumnName="START_TIME" />
+                <ScalarProperty Name="BED_NUMBER" ColumnName="BED_NUMBER" />
+                <ScalarProperty Name="DIALYSIS_ROOM_ID" ColumnName="DIALYSIS_ROOM_ID" />
+                <ScalarProperty Name="BANCI_ID" ColumnName="BANCI_ID" />
+                <ScalarProperty Name="DIALYSIS_DATE" ColumnName="DIALYSIS_DATE" />
+                <ScalarProperty Name="MONITOR_LABEL" ColumnName="MONITOR_LABEL" />
+                <ScalarProperty Name="PATIENT_ID" ColumnName="PATIENT_ID" />
+                <ScalarProperty Name="PATIENT_SCHEDULE_ID" ColumnName="PATIENT_SCHEDULE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_CURE_DRUG">
+            <EntityTypeMapping TypeName="Model.MED_CURE_DRUG">
+              <MappingFragment StoreEntitySet="MED_CURE_DRUG">
+                <ScalarProperty Name="COM_SUB_NO" ColumnName="COM_SUB_NO" />
+                <ScalarProperty Name="COM_NO" ColumnName="COM_NO" />
+                <ScalarProperty Name="HEMODIALYSIS_ID" ColumnName="HEMODIALYSIS_ID" />
+                <ScalarProperty Name="PATIENT_ID" ColumnName="PATIENT_ID" />
+                <ScalarProperty Name="DRUG_NURSE_ID" ColumnName="DRUG_NURSE_ID" />
+                <ScalarProperty Name="EXEC_DATE" ColumnName="EXEC_DATE" />
+                <ScalarProperty Name="DRUG_DAYS" ColumnName="DRUG_DAYS" />
+                <ScalarProperty Name="DRUG_TIMETYPE" ColumnName="DRUG_TIMETYPE" />
+                <ScalarProperty Name="DRUG_MODE" ColumnName="DRUG_MODE" />
+                <ScalarProperty Name="CREATE_DATE" ColumnName="CREATE_DATE" />
+                <ScalarProperty Name="DOCTOR_ID" ColumnName="DOCTOR_ID" />
+                <ScalarProperty Name="EXECUTE_STATUS" ColumnName="EXECUTE_STATUS" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="DOSAGE_UNITS" ColumnName="DOSAGE_UNITS" />
+                <ScalarProperty Name="DOSAGE" ColumnName="DOSAGE" />
+                <ScalarProperty Name="ADMINISTRATION" ColumnName="ADMINISTRATION" />
+                <ScalarProperty Name="DRUG_TIMES" ColumnName="DRUG_TIMES" />
+                <ScalarProperty Name="DRUG_NAME" ColumnName="DRUG_NAME" />
+                <ScalarProperty Name="DRUG_CODE" ColumnName="DRUG_CODE" />
+                <ScalarProperty Name="RECIPE_ID" ColumnName="RECIPE_ID" />
+                <ScalarProperty Name="CURE_ID" ColumnName="CURE_ID" />
+                <ScalarProperty Name="CURE_DRUG_ID" ColumnName="CURE_DRUG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_COMMON_ITEMLIST">
+            <EntityTypeMapping TypeName="Model.MED_COMMON_ITEMLIST">
+              <MappingFragment StoreEntitySet="MED_COMMON_ITEMLIST">
+                <ScalarProperty Name="ORDER_NUMBER" ColumnName="ORDER_NUMBER" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ITEM_TYPE" ColumnName="ITEM_TYPE" />
+                <ScalarProperty Name="ITEM_NAME" ColumnName="ITEM_NAME" />
+                <ScalarProperty Name="ITEM_VALUE" ColumnName="ITEM_VALUE" />
+                <ScalarProperty Name="ITEM_ID" ColumnName="ITEM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_HEMO_RECIPE">
+            <EntityTypeMapping TypeName="Model.MED_HEMO_RECIPE">
+              <MappingFragment StoreEntitySet="MED_HEMO_RECIPE">
+                <ScalarProperty Name="TODAY_BLOODP" ColumnName="TODAY_BLOODP" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="TODAY_BLOODB" ColumnName="TODAY_BLOODB" />
+                <ScalarProperty Name="TODAY_BLOODA" ColumnName="TODAY_BLOODA" />
+                <ScalarProperty Name="TODAY_WEIGHT" ColumnName="TODAY_WEIGHT" />
+                <ScalarProperty Name="UFR" ColumnName="UFR" />
+                <ScalarProperty Name="RECIPE_TYPE" ColumnName="RECIPE_TYPE" />
+                <ScalarProperty Name="VASCULAR_ACCESS_ID" ColumnName="VASCULAR_ACCESS_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="HEMODIALYSIS_ID" ColumnName="HEMODIALYSIS_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="SECOND_DRUG_MODE" ColumnName="SECOND_DRUG_MODE" />
+                <ScalarProperty Name="SECOND_DRUG_UNIT" ColumnName="SECOND_DRUG_UNIT" />
+                <ScalarProperty Name="SECOND_DRUG_DOSAGE" ColumnName="SECOND_DRUG_DOSAGE" />
+                <ScalarProperty Name="SECOND_DRUG_NAME" ColumnName="SECOND_DRUG_NAME" />
+                <ScalarProperty Name="FIRST_DRUG_MODE" ColumnName="FIRST_DRUG_MODE" />
+                <ScalarProperty Name="FIRST_DRUG_UNIT" ColumnName="FIRST_DRUG_UNIT" />
+                <ScalarProperty Name="FIRST_DRUG_DOSAGE" ColumnName="FIRST_DRUG_DOSAGE" />
+                <ScalarProperty Name="FIRST_DRUG_NAME" ColumnName="FIRST_DRUG_NAME" />
+                <ScalarProperty Name="THERAPEUTIC_METHOD" ColumnName="THERAPEUTIC_METHOD" />
+                <ScalarProperty Name="BLOOD_DISPLACEMENT" ColumnName="BLOOD_DISPLACEMENT" />
+                <ScalarProperty Name="DISPLACEMENT_LIQUID" ColumnName="DISPLACEMENT_LIQUID" />
+                <ScalarProperty Name="DIALYSATE_TEMPERATURE" ColumnName="DIALYSATE_TEMPERATURE" />
+                <ScalarProperty Name="DIALYSATE_FLOW" ColumnName="DIALYSATE_FLOW" />
+                <ScalarProperty Name="BLOOW_FLOW" ColumnName="BLOOW_FLOW" />
+                <ScalarProperty Name="BICARBONATE_RADICAL" ColumnName="BICARBONATE_RADICAL" />
+                <ScalarProperty Name="CALCIUM_ION" ColumnName="CALCIUM_ION" />
+                <ScalarProperty Name="POTASSIUM_ION" ColumnName="POTASSIUM_ION" />
+                <ScalarProperty Name="SODION" ColumnName="SODION" />
+                <ScalarProperty Name="SECOND_PURIFIER_KUF" ColumnName="SECOND_PURIFIER_KUF" />
+                <ScalarProperty Name="SECOND_PURIFIER_KOA" ColumnName="SECOND_PURIFIER_KOA" />
+                <ScalarProperty Name="SECOND_PURIFIER_M2" ColumnName="SECOND_PURIFIER_M2" />
+                <ScalarProperty Name="SECOND_PURIFIER_NAME" ColumnName="SECOND_PURIFIER_NAME" />
+                <ScalarProperty Name="SECOND_PURIFIER_MODEL" ColumnName="SECOND_PURIFIER_MODEL" />
+                <ScalarProperty Name="FIRST_PURIFIER_KUF" ColumnName="FIRST_PURIFIER_KUF" />
+                <ScalarProperty Name="FIRST_PURIFIER_KOA" ColumnName="FIRST_PURIFIER_KOA" />
+                <ScalarProperty Name="FIRST_PURIFIER_M2" ColumnName="FIRST_PURIFIER_M2" />
+                <ScalarProperty Name="FIRST_PURIFIER_NAME" ColumnName="FIRST_PURIFIER_NAME" />
+                <ScalarProperty Name="FIRST_PURIFIER_MODEL" ColumnName="FIRST_PURIFIER_MODEL" />
+                <ScalarProperty Name="URR" ColumnName="URR" />
+                <ScalarProperty Name="SPKT_V" ColumnName="SPKT_V" />
+                <ScalarProperty Name="FREQUENCY_HOURS" ColumnName="FREQUENCY_HOURS" />
+                <ScalarProperty Name="FREQUENCY_TIMES" ColumnName="FREQUENCY_TIMES" />
+                <ScalarProperty Name="FREQUENCY_WEEK" ColumnName="FREQUENCY_WEEK" />
+                <ScalarProperty Name="DRY_WEIGHT" ColumnName="DRY_WEIGHT" />
+                <ScalarProperty Name="PURIFICATION_MODE" ColumnName="PURIFICATION_MODE" />
+                <ScalarProperty Name="RECIPE_DATE" ColumnName="RECIPE_DATE" />
+                <ScalarProperty Name="PATIENT_ID" ColumnName="PATIENT_ID" />
+                <ScalarProperty Name="RECIPE_ID" ColumnName="RECIPE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_HEMODIALYSIS_PARAMETERS">
+            <EntityTypeMapping TypeName="Model.MED_HEMODIALYSIS_PARAMETERS">
+              <MappingFragment StoreEntitySet="MED_HEMODIALYSIS_PARAMETERS">
+                <ScalarProperty Name="VENOUS_PRESSURE_UNIT" ColumnName="VENOUS_PRESSURE_UNIT" />
+                <ScalarProperty Name="ANTICOAGULANT" ColumnName="ANTICOAGULANT" />
+                <ScalarProperty Name="EXTENDED_FIELD_5" ColumnName="EXTENDED_FIELD_5" />
+                <ScalarProperty Name="EXTENDED_FIELD_4" ColumnName="EXTENDED_FIELD_4" />
+                <ScalarProperty Name="EXTENDED_FIELD_3" ColumnName="EXTENDED_FIELD_3" />
+                <ScalarProperty Name="EXTENDED_FIELD_2" ColumnName="EXTENDED_FIELD_2" />
+                <ScalarProperty Name="EXTENDED_FIELD_1" ColumnName="EXTENDED_FIELD_1" />
+                <ScalarProperty Name="VASCULAR_ACCESS_GLIDE" ColumnName="VASCULAR_ACCESS_GLIDE" />
+                <ScalarProperty Name="VASCULAR_ACCESS_ERRHYISIS" ColumnName="VASCULAR_ACCESS_ERRHYISIS" />
+                <ScalarProperty Name="DISPLACEMENT" ColumnName="DISPLACEMENT" />
+                <ScalarProperty Name="NURSE_ID" ColumnName="NURSE_ID" />
+                <ScalarProperty Name="CONDUCTIVITY" ColumnName="CONDUCTIVITY" />
+                <ScalarProperty Name="URF" ColumnName="URF" />
+                <ScalarProperty Name="DIALYSATE_RATE" ColumnName="DIALYSATE_RATE" />
+                <ScalarProperty Name="SODIUM_ION" ColumnName="SODIUM_ION" />
+                <ScalarProperty Name="BLOOD_FLOW" ColumnName="BLOOD_FLOW" />
+                <ScalarProperty Name="CLINICAL_MANIFESTATION" ColumnName="CLINICAL_MANIFESTATION" />
+                <ScalarProperty Name="CURE_MODE" ColumnName="CURE_MODE" />
+                <ScalarProperty Name="KT_V" ColumnName="KT_V" />
+                <ScalarProperty Name="BREATH" ColumnName="BREATH" />
+                <ScalarProperty Name="CARDIOTACH" ColumnName="CARDIOTACH" />
+                <ScalarProperty Name="DIASTOLIC_PRESSURE" ColumnName="DIASTOLIC_PRESSURE" />
+                <ScalarProperty Name="SYSTOLIC_PRESSURE" ColumnName="SYSTOLIC_PRESSURE" />
+                <ScalarProperty Name="TEMPERATURE" ColumnName="TEMPERATURE" />
+                <ScalarProperty Name="TRANSMEMBRANE_PRESSURE" ColumnName="TRANSMEMBRANE_PRESSURE" />
+                <ScalarProperty Name="VENOUS_PRESSURE" ColumnName="VENOUS_PRESSURE" />
+                <ScalarProperty Name="CREATE_DATE" ColumnName="CREATE_DATE" />
+                <ScalarProperty Name="RECIPE_ID" ColumnName="RECIPE_ID" />
+                <ScalarProperty Name="CURE_ID" ColumnName="CURE_ID" />
+                <ScalarProperty Name="HEMODIALYSIS_PARAMETERS_ID" ColumnName="HEMODIALYSIS_PARAMETERS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MED_USERS">
+            <EntityTypeMapping TypeName="Model.MED_USER">
+              <MappingFragment StoreEntitySet="MED_USERS">
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="CREATED_DATE" ColumnName="CREATED_DATE" />
+                <ScalarProperty Name="IS_VALID" ColumnName="IS_VALID" />
+                <ScalarProperty Name="USER_NAME" ColumnName="USER_NAME" />
+                <ScalarProperty Name="LOGIN_PWD" ColumnName="LOGIN_PWD" />
+                <ScalarProperty Name="LOGIN_NAME" ColumnName="LOGIN_NAME" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="false" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="无" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
